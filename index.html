@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Didem Nails • Ödeme &amp; IBAN Bilgileri</title>
+
+  <!-- Google Fonts: Inter + Dancing Script / Great Vibes for authentic cursive branding -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg-dark: #09070a;
+      --bg-surface: rgba(24, 15, 22, 0.72);
+      --border-glass: rgba(244, 143, 177, 0.18);
+      --border-hover: rgba(251, 113, 133, 0.45);
+      --rose-primary: #f43f5e;
+      --rose-soft: #fda4af;
+      --blush-glow: rgba(244, 63, 94, 0.24);
+      --text-primary: #fdf2f6;
+      --text-muted: #b89aa6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    /* Dark theme background with cherry blossom / rose aura & subtle grain texture */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 16%, rgba(244, 63, 94, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 84% 22%, rgba(251, 113, 133, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(190, 24, 93, 0.16) 0%, transparent 52%),
+        linear-gradient(165deg, #09070a 0%, #120b11 52%, #080609 100%);
+    }
+
+    /* Delicate botanical / cherry blossom SVG pattern overlay */
+    .blossom-pattern {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.11;
+      background-image: url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23fda4af' stroke-width='0.9'%3E%3Cpath d='M12 165 C55 125, 95 75, 162 18' stroke-opacity='0.55'/%3E%3Cpath d='M68 112 C52 96, 46 82, 48 64' stroke-opacity='0.45'/%3E%3Cpath d='M114 62 C128 66, 142 62, 154 50' stroke-opacity='0.45'/%3E%3Cg transform='translate(50,62)' fill='%23f43f5e' fill-opacity='0.25'%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='8.5'/%3E%3Cellipse cx='8.5' cy='-2.5' rx='5.5' ry='8.5' transform='rotate(72)'/%3E%3Cellipse cx='5.2' cy='7.5' rx='5.5' ry='8.5' transform='rotate(144)'/%3E%3Cellipse cx='-5.2' cy='7.5' rx='5.5' ry='8.5' transform='rotate(216)'/%3E%3Cellipse cx='-8.5' cy='-2.5' rx='5.5' ry='8.5' transform='rotate(288)'/%3E%3Ccircle cx='0' cy='0' r='2.5' fill='%23ffe4e6'/%3E%3C/g%3E%3Cg transform='translate(148,26) scale(0.78)' fill='%23fb7185' fill-opacity='0.22'%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='8.5'/%3E%3Cellipse cx='8.5' cy='-2.5' rx='5.5' ry='8.5' transform='rotate(72)'/%3E%3Cellipse cx='5.2' cy='7.5' rx='5.5' ry='8.5' transform='rotate(144)'/%3E%3Cellipse cx='-5.2' cy='7.5' rx='5.5' ry='8.5' transform='rotate(216)'/%3E%3Cellipse cx='-8.5' cy='-2.5' rx='5.5' ry='8.5' transform='rotate(288)'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    /* Subtle micro-grain texture */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.7) 0.65px, transparent 0.65px);
+      background-size: 4px 4px;
+    }
+
+    /* Glassmorphism card container */
+    .glass-card {
+      position: relative;
+      background: var(--bg-surface);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid var(--border-glass);
+      border-radius: 28px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+        0 0 45px rgba(244, 63, 94, 0.08);
+      overflow: hidden;
+    }
+
+    /* Top glowing energy line */
+    .top-energy-line {
+      position: absolute;
+      top: 0;
+      left: 8%;
+      right: 8%;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(251, 113, 133, 0.45) 20%,
+        #fb7185 50%,
+        rgba(251, 113, 133, 0.45) 80%,
+        transparent 100%
+      );
+      box-shadow:
+        0 0 12px rgba(244, 63, 94, 0.85),
+        0 0 26px rgba(251, 113, 133, 0.55);
+      border-radius: 999px;
+    }
+
+    .top-energy-line::after {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 25%;
+      right: 25%;
+      height: 5px;
+      background: linear-gradient(90deg, transparent, rgba(253, 164, 175, 0.45), transparent);
+      filter: blur(4px);
+    }
+
+    /* Clickable copy box */
+    .copy-box {
+      position: relative;
+      width: 100%;
+      text-align: left;
+      background: rgba(16, 10, 15, 0.68);
+      border: 1px solid rgba(253, 164, 175, 0.16);
+      border-radius: 18px;
+      padding: 16px 18px;
+      cursor: pointer;
+      transition:
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.22s ease,
+        background-color 0.22s ease,
+        box-shadow 0.22s ease;
+      user-select: none;
+    }
+
+    .copy-box:hover {
+      border-color: var(--border-hover);
+      background: rgba(29, 16, 26, 0.82);
+      box-shadow: 0 10px 26px rgba(244, 63, 94, 0.12);
+    }
+
+    .copy-box:active {
+      transform: scale(0.985);
+    }
+
+    .copy-box.copied {
+      border-color: rgba(251, 113, 133, 0.72);
+      background: rgba(42, 17, 31, 0.88);
+      box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.25), 0 10px 28px rgba(244, 63, 94, 0.18);
+    }
+
+    /* Copied badge inside box */
+    .copied-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #ffe4e6;
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.75), rgba(190, 24, 93, 0.75));
+      border: 1px solid rgba(253, 164, 175, 0.45);
+      box-shadow: 0 4px 14px rgba(244, 63, 94, 0.35);
+      opacity: 0;
+      transform: translateY(4px) scale(0.94);
+      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .copy-box.copied .copied-badge {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Bottom Toast Notification */
+    .toast-notification {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 50;
+      transform: translate(-50%, 24px);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 0.24s ease,
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast-notification.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .script-font {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .iban-value {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-rose-500/30 selection:text-rose-100">
+  <!-- Ambient Cherry Blossom & Dark Rose Backdrop -->
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <div class="blossom-pattern" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Main Content Wrapper -->
+  <main class="relative z-10 w-full max-w-md mx-auto px-4 pt-8 pb-6 sm:pt-11 flex-1 flex flex-col justify-center">
+    <!-- Centered Custom SVG Logo Area -->
+    <header class="flex flex-col items-center justify-center mb-6">
+      <div class="relative flex items-center justify-center w-full max-w-[300px]">
+        <!-- Soft Rose Glow Behind Logo -->
+        <div
+          class="absolute -inset-2 rounded-full blur-2xl opacity-45 pointer-events-none"
+          style="background: radial-gradient(circle, rgba(244, 63, 94, 0.42), transparent 72%);"
+          aria-hidden="true"
+        ></div>
+
+        <!-- Stylized SVG Emblem/Logo for Didem Nails -->
+        <svg
+          viewBox="0 0 320 132"
+          class="w-full h-auto relative z-10 drop-shadow-[0_6px_18px_rgba(244,63,94,0.28)]"
+          role="img"
+          aria-label="Didem Nails Logo"
+        >
+          <defs>
+            <linearGradient id="roseScriptGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffe4e6" />
+              <stop offset="45%" stop-color="#fda4af" />
+              <stop offset="100%" stop-color="#fb7185" />
+            </linearGradient>
+            <linearGradient id="petalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fecdd3" />
+              <stop offset="100%" stop-color="#e11d48" />
+            </linearGradient>
+            <linearGradient id="accentLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="transparent" />
+              <stop offset="50%" stop-color="#fda4af" stop-opacity="0.7" />
+              <stop offset="100%" stop-color="transparent" />
+            </linearGradient>
+          </defs>
+
+          <!-- Delicate Botanical Branch & Cherry Blossom Accent (Top Left) -->
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M28 84 C44 62, 62 42, 86 24"
+              stroke="#fda4af"
+              stroke-opacity="0.6"
+              stroke-width="1.3"
+            />
+            <path
+              d="M54 53 C46 43, 45 34, 49 26"
+              stroke="#fda4af"
+              stroke-opacity="0.45"
+              stroke-width="1.1"
+            />
+            <!-- Blossom 1 -->
+            <g transform="translate(52, 24)" fill="url(#petalGrad)" fill-opacity="0.9">
+              <ellipse cx="0" cy="-6.5" rx="3.8" ry="6.2" />
+              <ellipse cx="6.2" cy="-2" rx="3.8" ry="6.2" transform="rotate(72)" />
+              <ellipse cx="3.8" cy="5.5" rx="3.8" ry="6.2" transform="rotate(144)" />
+              <ellipse cx="-3.8" cy="5.5" rx="3.8" ry="6.2" transform="rotate(216)" />
+              <ellipse cx="-6.2" cy="-2" rx="3.8" ry="6.2" transform="rotate(288)" />
+              <circle cx="0" cy="0" r="1.9" fill="#fff1f2" />
+            </g>
+            <!-- Blossom 2 -->
+            <g transform="translate(86, 23) scale(0.75)" fill="url(#petalGrad)" fill-opacity="0.82">
+              <ellipse cx="0" cy="-6.5" rx="3.8" ry="6.2" />
+              <ellipse cx="6.2" cy="-2" rx="3.8" ry="6.2" transform="rotate(72)" />
+              <ellipse cx="3.8" cy="5.5" rx="3.8" ry="6.2" transform="rotate(144)" />
+              <ellipse cx="-3.8" cy="5.5" rx="3.8" ry="6.2" transform="rotate(216)" />
+              <ellipse cx="-6.2" cy="-2" rx="3.8" ry="6.2" transform="rotate(288)" />
+              <circle cx="0" cy="0" r="1.9" fill="#fff1f2" />
+            </g>
+            <!-- Slender Nail Silhouette Accent -->
+            <path
+              d="M254 24 C261 20, 268 25, 266 36 C265 43, 261 46, 257 46 C253 46, 250 42, 250 35 C250 29, 251 26, 254 24 Z"
+              stroke="#fda4af"
+              stroke-opacity="0.65"
+              stroke-width="1.2"
+              fill="rgba(251, 113, 133, 0.14)"
+            />
+            <path
+              d="M270 18 L271.4 21.6 L275 23 L271.4 24.4 L270 28 L268.6 24.4 L265 23 L268.6 21.6 Z"
+              fill="#ffe4e6"
+              fill-opacity="0.85"
+            />
+          </g>
+
+          <!-- Cursive Brand Script -->
+          <text
+            x="160"
+            y="78"
+            text-anchor="middle"
+            fill="url(#roseScriptGrad)"
+            font-family="'Great Vibes', cursive"
+            font-size="56"
+            letter-spacing="1.2"
+          >
+            Didem Nails
+          </text>
+
+          <!-- Subtle Divider & Studio Sub-tag -->
+          <line x1="76" y1="94" x2="244" y2="94" stroke="url(#accentLineGrad)" stroke-width="1" />
+          <text
+            x="160"
+            y="112"
+            text-anchor="middle"
+            fill="#e2b8c6"
+            font-family="'Inter', sans-serif"
+            font-size="9.5"
+            font-weight="500"
+            letter-spacing="3.4"
+          >
+            NAIL STUDIO • İZMİR
+          </text>
+        </svg>
+      </div>
+    </header>
+
+    <!-- Glassmorphism Payment Card -->
+    <section class="glass-card p-5 sm:p-7" aria-label="Didem Nails Ödeme Bilgileri">
+      <!-- Top Glowing Energy Line -->
+      <div class="top-energy-line" aria-hidden="true"></div>
+
+      <!-- Card Header -->
+      <div class="text-center mb-6 pt-1">
+        <h1 class="text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase text-rose-200/95">
+          DIDEM NAILS • ÖDEME BİLGİLERİ
+        </h1>
+        <p class="mt-1.5 text-xs sm:text-[13px] text-rose-100/60 font-normal">
+          Tek dokunuşla kopyalayın
+        </p>
+      </div>
+
+      <!-- Copyable Fields -->
+      <div class="space-y-3.5">
+        <!-- 1) Recipient Name -->
+        <button
+          type="button"
+          class="copy-box group"
+          data-copy="Didem Özkan"
+          data-label="Alıcı Adı Soyadı"
+          aria-label="Alıcı Adı Soyadı: Didem Özkan - Kopyalamak için dokunun"
+        >
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-[11px] font-semibold tracking-[0.12em] uppercase text-rose-300/80">
+              ALICI ADI SOYADI
+            </span>
+            <span class="copied-badge" aria-live="polite">Kopyalandı ✓</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-base sm:text-lg font-semibold text-white tracking-tight">
+              Didem Özkan
+            </span>
+            <span
+              class="shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-xl bg-rose-500/10 border border-rose-300/20 text-rose-200 group-hover:bg-rose-500/20 group-hover:border-rose-300/40 transition"
+              aria-hidden="true"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </span>
+          </div>
+        </button>
+
+        <!-- 2) Bank & IBAN -->
+        <button
+          type="button"
+          class="copy-box group"
+          data-copy="TR700004600023888000116070"
+          data-label="AKBANK IBAN"
+          aria-label="AKBANK IBAN: TR700004600023888000116070 - Kopyalamak için dokunun"
+        >
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-[11px] font-semibold tracking-[0.12em] uppercase text-rose-300/80">
+              AKBANK • IBAN
+            </span>
+            <span class="copied-badge" aria-live="polite">Kopyalandı ✓</span>
+          </div>
+
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="iban-value text-sm sm:text-[15.5px] font-semibold text-white leading-snug">
+                TR700004600023888000116070
+              </div>
+              <div class="mt-1 text-[11.5px] text-rose-100/55 font-normal">
+                Kemeraltı / İzmir
+              </div>
+            </div>
+            <span
+              class="shrink-0 mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-xl bg-rose-500/10 border border-rose-300/20 text-rose-200 group-hover:bg-rose-500/20 group-hover:border-rose-300/40 transition"
+              aria-hidden="true"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Subtle Helper Note Inside Card -->
+      <div class="mt-5 pt-4 border-t border-rose-200/10 flex items-center justify-center gap-2 text-[11.5px] text-rose-100/50">
+        <span class="w-1.5 h-1.5 rounded-full bg-rose-400/80 inline-block"></span>
+        <span>HAVALE / FAST İŞLEMLERİNDE ALICI ADINI DOĞRULAYINIZ</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Footer -->
+  <footer class="relative z-10 w-full max-w-md mx-auto px-4 pb-6 pt-2">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-rose-100/50 px-1">
+      <span>Didem Nails • Güvenli Ödeme Kartı</span>
+      <span class="text-rose-200/75 font-medium">Tasarım: MT Digital 05336940251</span>
+    </div>
+  </footer>
+
+  <!-- Bottom Toast Notification -->
+  <div
+    id="toast"
+    class="toast-notification w-[calc(100%-2rem)] max-w-sm rounded-2xl px-4 py-3 bg-[#24111c]/95 border border-rose-300/35 shadow-[0_14px_34px_rgba(0,0,0,0.65)] backdrop-blur-xl flex items-center gap-3"
+    role="status"
+    aria-live="polite"
+  >
+    <span class="shrink-0 w-6 h-6 rounded-full bg-rose-500/25 border border-rose-300/40 flex items-center justify-center text-rose-200 text-xs font-bold">
+      ✓
+    </span>
+    <p id="toastMessage" class="text-xs sm:text-sm font-medium text-rose-50">
+      Panoya kopyalandı
+    </p>
+  </div>
+
+  <!-- Inline JavaScript: Clipboard & Toast Logic -->
+  <script>
+    (function () {
+      const copyBoxes = document.querySelectorAll('.copy-box');
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toastMessage');
+
+      const boxTimers = new WeakMap();
+      let toastTimer = null;
+
+      /**
+       * Copies text to clipboard using navigator.clipboard with execCommand fallback.
+       * @param {string} text
+       * @returns {Promise<boolean>}
+       */
+      async function copyToClipboard(text) {
+        if (!text) return false;
+
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch (_) {
+          // Fall back to execCommand below
+        }
+
+        try {
+          const textArea = document.createElement('textarea');
+          textArea.value = text;
+          textArea.setAttribute('readonly', '');
+          textArea.style.position = 'fixed';
+          textArea.style.top = '-9999px';
+          textArea.style.left = '-9999px';
+          document.body.appendChild(textArea);
+          textArea.focus();
+          textArea.select();
+          textArea.setSelectionRange(0, textArea.value.length);
+
+          const successful = document.execCommand('copy');
+          document.body.removeChild(textArea);
+          return Boolean(successful);
+        } catch (err) {
+          console.error('Kopyalama hatası:', err);
+          return false;
+        }
+      }
+
+      /**
+       * Shows a bottom toast notification with custom message.
+       * @param {string} message
+       */
+      function showToast(message) {
+        if (!toast || !toastMessage) return;
+
+        toastMessage.textContent = message;
+        toast.classList.add('show');
+
+        if (toastTimer) {
+          clearTimeout(toastTimer);
+        }
+
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2600);
+      }
+
+      /**
+       * Marks a copy box with the "Kopyalandı ✓" state temporarily.
+       * @param {HTMLElement} box
+       */
+      function triggerCopiedState(box) {
+        box.classList.add('copied');
+
+        const existingTimer = boxTimers.get(box);
+        if (existingTimer) {
+          clearTimeout(existingTimer);
+        }
+
+        const timer = setTimeout(() => {
+          box.classList.remove('copied');
+        }, 2200);
+
+        boxTimers.set(box, timer);
+      }
+
+      copyBoxes.forEach((box) => {
+        box.addEventListener('click', async () => {
+          const valueToCopy = box.getAttribute('data-copy') || '';
+          const fieldLabel = box.getAttribute('data-label') || 'Bilgi';
+
+          const copied = await copyToClipboard(valueToCopy);
+          if (copied) {
+            triggerCopiedState(box);
+            showToast(`${fieldLabel} kopyalandı ✓`);
+          } else {
+            showToast('Kopyalama başarısız oldu, lütfen manuel kopyalayın.');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
